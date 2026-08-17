@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubmitResponse",
+  "type": "object",
+  "required": [
+    "phase",
+    "phase_display_name",
+    "model_label",
+    "phase_rmse",
+    "phase_nrmse",
+    "phase_r2",
+    "absolute_data_score",
+    "absolute_model_score",
+    "absolute_total_score"
+  ],
+  "properties": {
+    "submission_id": {"type": ["string", "null"]},
+    "submit_time": {"type": ["string", "null"]},
+    "phase": {"type": "string"},
+    "phase_display_name": {"type": "string"},
+    "model_label": {"type": "string"},
+    "display_name": {"type": "string"},
+    "phase_files": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "phase_rmse": {"type": "number"},
+    "phase_nrmse": {"type": "number"},
+    "phase_r2": {"type": "number"},
+    "absolute_data_score": {"type": "number"},
+    "absolute_model_score": {"type": "number"},
+    "absolute_total_score": {"type": "number"},
+    "aggregation": {"type": "string"},
+    "scoring_mode": {"type": "string"},
+    "nrmse_weight": {"type": "number"},
+    "r2_weight": {"type": "number"},
+    "phase_rule_note": {"type": "string"},
+    "ranking_note": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubmitRequest",
+  "type": "object",
+  "required": ["phase", "model_label", "data_score"],
+  "properties": {
+    "phase": {
+      "type": "string",
+      "enum": ["practice", "competition"]
+    },
+    "model_label": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": ["string", "null"]
+    },
+    "result_dir": {
+      "type": ["string", "null"],
+      "description": "若后端已先完成 predict.py，可直接传预测结果目录。"
+    },
+    "data_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "display_name": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,2 @@
+﻿file_count,rows_total,rows_evaluated,rmse,nrmse,r2,model_label,test_set,run_id
+6,86400,86400,1625.1169957883033,0.1758858426304141,0.9830502271652222,baseline_80_v1,new_test,unknown

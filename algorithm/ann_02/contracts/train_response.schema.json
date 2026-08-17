@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrainResponse",
+  "type": "object",
+  "required": [
+    "run_id",
+    "model_label",
+    "artifact_dir",
+    "train_dataset_ref",
+    "feature_source",
+    "feature_names",
+    "feature_count",
+    "hidden_dims",
+    "learning_rate",
+    "dropout",
+    "batch_size",
+    "num_epochs",
+    "split_mode",
+    "best_val_loss",
+    "training_seconds",
+    "val_rmse",
+    "val_nrmse",
+    "val_r2"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "model_label": {"type": "string"},
+    "artifact_dir": {"type": "string"},
+    "train_dataset_ref": {"type": "string"},
+    "feature_set_name": {"type": "string"},
+    "feature_source": {"type": "string"},
+    "feature_names": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "feature_count": {"type": "integer"},
+    "hidden_dims": {
+      "type": "array",
+      "items": {"type": "integer"}
+    },
+    "learning_rate": {"type": "number"},
+    "dropout": {"type": "number"},
+    "batch_size": {"type": "integer"},
+    "num_epochs": {"type": "integer"},
+    "split_mode": {"type": "string"},
+    "best_val_loss": {"type": "number"},
+    "training_seconds": {"type": "number"},
+    "val_rmse": {"type": "number"},
+    "val_nrmse": {"type": "number"},
+    "val_r2": {"type": "number"},
+    "loss_curve_path": {"type": "string"},
+    "pred_vs_true_val_path": {"type": "string"},
+    "metadata_path": {"type": "string"}
+  },
+  "additionalProperties": false
+}

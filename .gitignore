@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.env*
+.DS_Store
+Thumbs.db
+
+# Ignore future local runs; the included official baseline stays available.
+algorithm/ann_02/outputs/train/runs/
+algorithm/ann_02/outputs/predict/runs/
+

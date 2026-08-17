@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeaderboardEntry",
+  "type": "object",
+  "required": ["rank", "team_name", "phase"],
+  "properties": {
+    "rank": {"type": "integer", "minimum": 1},
+    "team_name": {"type": "string"},
+    "phase": {
+      "type": "string",
+      "enum": ["practice", "competition"]
+    },
+    "model_label": {"type": ["string", "null"]},
+    "absolute_total_score": {"type": ["number", "null"]},
+    "absolute_data_score": {"type": ["number", "null"]},
+    "absolute_model_score": {"type": ["number", "null"]},
+    "ranking_total_score": {"type": ["number", "null"]},
+    "ranking_model_score": {"type": ["number", "null"]},
+    "phase_nrmse": {"type": ["number", "null"]},
+    "phase_r2": {"type": ["number", "null"]},
+    "submit_time": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

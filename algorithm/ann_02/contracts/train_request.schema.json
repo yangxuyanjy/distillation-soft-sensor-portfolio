@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrainRequest",
+  "type": "object",
+  "required": [
+    "train_dataset_ref",
+    "feature_list",
+    "hidden_dims",
+    "learning_rate",
+    "dropout",
+    "batch_size",
+    "epochs",
+    "split_mode",
+    "test_size",
+    "seed"
+  ],
+  "properties": {
+    "train_dataset_ref": {
+      "type": "string",
+      "enum": ["train_ready_80"],
+      "description": "训练数据版本标识。当前表示主办方提供 72 组基础数据与选手补齐 8 组合并后的可训练版本。"
+    },
+    "feature_list": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string"},
+      "description": "前端勾选后的特征名称列表；若希望走系统默认特征，可传默认特征集合或由后端省略后走兜底。"
+    },
+    "hidden_dims": {
+      "type": "string",
+      "description": "隐藏层结构，例如 256-128-64。"
+    },
+    "learning_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "dropout": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "batch_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "epochs": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "split_mode": {
+      "type": "string",
+      "enum": ["file", "time"]
+    },
+    "test_size": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "run_tag": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": false
+}
